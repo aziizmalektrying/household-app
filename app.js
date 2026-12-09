@@ -9,7 +9,7 @@
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ---------- icons (same set as the design-approved demo) -------------------
-const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/><path d=\"M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1l1.4-6.3H6.4\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z\"/>","link":"<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>"};
+const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/><path d=\"M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1l1.4-6.3H6.4\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","plane":"<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>","tent":"<path d=\"M2.5 20h19M4 20 12 5l8 15M12 5v15M9.5 20 12 14.5 14.5 20\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z\"/>","link":"<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>"};
 function icn(n,z){return `<svg class="i i-${n}" width="${z||18}" height="${z||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]||""}</svg>`}
 const LOGO = '<svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 3.5 11v16.5a2 2 0 0 0 2 2h21a2 2 0 0 0 2-2V11z" fill="var(--pr)"/><g fill="var(--prt)"><rect x="8.5" y="15" width="4.2" height="4.2" rx="1"/><rect x="13.9" y="15" width="4.2" height="4.2" rx="1"/><rect x="19.3" y="15" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="8.5" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="13.9" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="19.3" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/></g></svg>';
 
@@ -38,6 +38,7 @@ const T = {
     trip:"سفرة",ltrip:"رحلة",countries:"الدول",countries_ph:"مثال: تركيا، جورجيا",ltype:"نوع الرحلة",
     l_chalet:"شاليه",l_camp:"مخيم",l_kashta:"كشتة",l_other:"أخرى",to:"إلى",cost:"التكلفة (اختياري)",pn:"عدد الأشخاص (اختياري)",
     travel:"السفرات والرحلات",tcount:"العدد",tdays:"الأيام",tcost:"إجمالي التكلفة",none2:"لا يوجد شيء بعد",
+    trp:"السفرات",ltrp:"الرحلات المحلية",tcountries:"الدول المزارة",
   },
   en:{app:"Household Calendar",cal:"Calendar",my:"My Tasks",ev:"Evaluation",set:"Settings",
     task:"Task",event:"Event",note:"Note",add:"Add",save:"Save",cancel:"Cancel",none:"Nothing on this day",
@@ -62,6 +63,7 @@ const T = {
     trip:"Trip",ltrip:"Local trip",countries:"Countries",countries_ph:"e.g. Turkey, Georgia",ltype:"Trip type",
     l_chalet:"Chalet",l_camp:"Camp",l_kashta:"Kashta",l_other:"Other",to:"To",cost:"Cost (optional)",pn:"Number of people (optional)",
     travel:"Trips & local trips",tcount:"Count",tdays:"Days",tcost:"Total cost",none2:"Nothing yet",
+    trp:"Trips",ltrp:"Local trips",tcountries:"Countries visited",
   }
 };
 
@@ -272,19 +274,24 @@ function categoryLabel(cat){
   return t(cat);
 }
 function travelSection(){
-  const trips = S.entries.filter(e => e.category==="trip" || e.category==="local_trip")
+  return tripsBlock("trip", "plane", t("trp")) + tripsBlock("local_trip", "tent", t("ltrp"));
+}
+function tripsBlock(category, icon, label){
+  const list = S.entries.filter(e => e.category===category)
     .sort((a,b)=> b.entry_date.localeCompare(a.entry_date));
-  if (!trips.length) return "";
+  if (!list.length) return "";
   const days = e => (D(e.end_date||e.entry_date) - D(e.entry_date))/86400000 + 1;
-  const totalDays = trips.reduce((s,e)=>s+days(e),0);
-  const totalCost = trips.reduce((s,e)=>s+(Number(e.cost)||0),0);
-  return `<details class="acc"><summary>${icn("globe",20)}<span>${esc(t("travel"))}</span></summary><div>
+  const totalDays = list.reduce((s,e)=>s+days(e),0);
+  const totalCost = list.reduce((s,e)=>s+(Number(e.cost)||0),0);
+  const countryCount = category==="trip" ? new Set(list.flatMap(e=>e.countries||[])).size : null;
+  return `<details class="acc"><summary>${icn(icon,20)}<span>${esc(label)}</span></summary><div>
     <div class="sg" style="margin-bottom:10px">
-      <span class="tag">${esc(t("tcount"))}: ${trips.length}</span>
+      <span class="tag">${esc(t("tcount"))}: ${list.length}</span>
       <span class="tag">${esc(t("tdays"))}: ${totalDays}</span>
+      ${countryCount!=null ? `<span class="tag">${esc(t("tcountries"))}: ${countryCount}</span>` : ""}
       ${totalCost ? `<span class="tag">${esc(t("tcost"))}: ${totalCost}</span>` : ""}
     </div>
-    ${trips.map(e => `
+    ${list.map(e => `
       <div class="row">
         <span><b>${esc(e.title)}</b> <span class="mu">${e.entry_date}${e.end_date&&e.end_date!==e.entry_date?" – "+e.end_date:""}</span>${e.cost?` <span class="tag">${e.cost}</span>`:""}</span>
         ${isAdmin() ? `<button onclick="deleteEntry('${e.id}')">${icn("trash",16)}</button>` : ""}
