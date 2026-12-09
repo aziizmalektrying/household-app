@@ -9,7 +9,7 @@
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ---------- icons (same set as the design-approved demo) -------------------
-const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/><path d=\"M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1l1.4-6.3H6.4\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","link":"<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>"};
+const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/><path d=\"M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1l1.4-6.3H6.4\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z\"/>","link":"<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>"};
 function icn(n,z){return `<svg class="i i-${n}" width="${z||18}" height="${z||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]||""}</svg>`}
 const LOGO = '<svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 3.5 11v16.5a2 2 0 0 0 2 2h21a2 2 0 0 0 2-2V11z" fill="var(--pr)"/><g fill="var(--prt)"><rect x="8.5" y="15" width="4.2" height="4.2" rx="1"/><rect x="13.9" y="15" width="4.2" height="4.2" rx="1"/><rect x="19.3" y="15" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="8.5" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="13.9" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="19.3" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/></g></svg>';
 
@@ -35,6 +35,9 @@ const T = {
     c_order:"تم الطلب",c_pick:"علّم الأغراض اللي حصلتها، ثم اضغط تم الطلب.",c_hist:"الطلبيات السابقة",
     c_new:"سلة جديدة",c_name:"اسم السلة",c_del:"حذف",c_public:"عامة (كل العائلة)",c_priv:"خاصة",
     delfam:"حذف هذي العائلة",delfamsure:"تأكيد؟ راح تنحذف كل بياناتها نهائيًا.",myfams:"عائلاتي",
+    trip:"سفرة",ltrip:"رحلة",countries:"الدول",countries_ph:"مثال: تركيا، جورجيا",ltype:"نوع الرحلة",
+    l_chalet:"شاليه",l_camp:"مخيم",l_kashta:"كشتة",l_other:"أخرى",to:"إلى",cost:"التكلفة (اختياري)",pn:"عدد الأشخاص (اختياري)",
+    travel:"السفرات والرحلات",tcount:"العدد",tdays:"الأيام",tcost:"إجمالي التكلفة",none2:"لا يوجد شيء بعد",
   },
   en:{app:"Household Calendar",cal:"Calendar",my:"My Tasks",ev:"Evaluation",set:"Settings",
     task:"Task",event:"Event",note:"Note",add:"Add",save:"Save",cancel:"Cancel",none:"Nothing on this day",
@@ -56,6 +59,9 @@ const T = {
     c_order:"Mark ordered",c_pick:"Tick what you found, then press Mark ordered.",c_hist:"Past orders",
     c_new:"New cart",c_name:"Cart name",c_del:"Delete",c_public:"Public (whole family)",c_priv:"Private",
     delfam:"Delete this family",delfamsure:"Confirm? All its data will be permanently deleted.",myfams:"My families",
+    trip:"Trip",ltrip:"Local trip",countries:"Countries",countries_ph:"e.g. Turkey, Georgia",ltype:"Trip type",
+    l_chalet:"Chalet",l_camp:"Camp",l_kashta:"Kashta",l_other:"Other",to:"To",cost:"Cost (optional)",pn:"Number of people (optional)",
+    travel:"Trips & local trips",tcount:"Count",tdays:"Days",tcost:"Total cost",none2:"Nothing yet",
   }
 };
 
@@ -257,7 +263,33 @@ function viewCalendar(){
   <div class="card">
     <h3>${esc(fd(S.sel))} <button class="p" style="margin-inline-start:auto" onclick="openAddModal()">${icn("plus",16)} ${esc(t("add"))}</button></h3>
     ${dayList(S.sel)}
-  </div>`;
+  </div>
+  ${travelSection()}`;
+}
+function categoryLabel(cat){
+  if (cat==="trip") return t("trip");
+  if (cat==="local_trip") return t("ltrip");
+  return t(cat);
+}
+function travelSection(){
+  const trips = S.entries.filter(e => e.category==="trip" || e.category==="local_trip")
+    .sort((a,b)=> b.entry_date.localeCompare(a.entry_date));
+  if (!trips.length) return "";
+  const days = e => (D(e.end_date||e.entry_date) - D(e.entry_date))/86400000 + 1;
+  const totalDays = trips.reduce((s,e)=>s+days(e),0);
+  const totalCost = trips.reduce((s,e)=>s+(Number(e.cost)||0),0);
+  return `<details class="acc"><summary>${icn("globe",20)}<span>${esc(t("travel"))}</span></summary><div>
+    <div class="sg" style="margin-bottom:10px">
+      <span class="tag">${esc(t("tcount"))}: ${trips.length}</span>
+      <span class="tag">${esc(t("tdays"))}: ${totalDays}</span>
+      ${totalCost ? `<span class="tag">${esc(t("tcost"))}: ${totalCost}</span>` : ""}
+    </div>
+    ${trips.map(e => `
+      <div class="row">
+        <span><b>${esc(e.title)}</b> <span class="mu">${e.entry_date}${e.end_date&&e.end_date!==e.entry_date?" – "+e.end_date:""}</span>${e.cost?` <span class="tag">${e.cost}</span>`:""}</span>
+        ${isAdmin() ? `<button onclick="deleteEntry('${e.id}')">${icn("trash",16)}</button>` : ""}
+      </div>`).join("")}
+  </div></details>`;
 }
 function shiftMonth(n){
   const [y,m] = S.cur.split("-").map(Number);
@@ -271,7 +303,7 @@ function dayList(dateStr){
   return es.map(e => `
     <div class="row">
       <span>
-        <span class="tag tc" style="--c:${e.category==="task"?"var(--pr)":e.category==="note"?"var(--nt)":"var(--ev)"}">${esc(t(e.category))}</span>
+        <span class="tag tc" style="--c:${e.category==="task"?"var(--pr)":e.category==="note"?"var(--nt)":"var(--ev)"}">${esc(categoryLabel(e.category))}</span>
         <b>${esc(e.title)}</b>
         ${e.entry_time ? `<span class="mu">${e.entry_time.slice(0,5)}</span>` : ""}
       </span>
@@ -485,10 +517,25 @@ function renderModal(){
     <h3>${esc(t("add"))} <button style="margin-inline-start:auto" onclick="S.modal=null;render()">${icn("x",16)}</button></h3>
     <form id="addform">
       <label>${esc(t("type"))}</label>
-      <select name="category"><option value="task">${esc(t("task"))}</option><option value="note">${esc(t("note"))}</option><option value="event">${esc(t("event"))}</option></select>
-      <label>${esc(t("title"))}</label><input name="title" required>
-      <label>${esc(t("date"))}</label><input name="date" type="date" value="${S.sel}" required>
-      <label>${esc(t("time"))}</label><input name="time" type="time">
+      <select name="category" onchange="onAddCategoryChange(this.value)">
+        <option value="task">${esc(t("task"))}</option><option value="note">${esc(t("note"))}</option><option value="event">${esc(t("event"))}</option>
+        <option value="trip">${esc(t("trip"))}</option><option value="local_trip">${esc(t("ltrip"))}</option>
+      </select>
+      <div id="titlewrap"><label>${esc(t("title"))}</label><input name="title" required></div>
+      <div id="tripfields" style="display:none">
+        <label>${esc(t("countries"))}</label><input name="countries" placeholder="${esc(t("countries_ph"))}">
+      </div>
+      <div id="localfields" style="display:none">
+        <label>${esc(t("ltype"))}</label>
+        <select name="ltype"><option value="chalet">${esc(t("l_chalet"))}</option><option value="camp">${esc(t("l_camp"))}</option><option value="kashta">${esc(t("l_kashta"))}</option><option value="other">${esc(t("l_other"))}</option></select>
+      </div>
+      <label id="datelabel">${esc(t("date"))}</label><input name="date" type="date" value="${S.sel}" required>
+      <div id="enddatewrap" style="display:none"><label>${esc(t("to"))}</label><input name="enddate" type="date"></div>
+      <div id="tripextra" style="display:none">
+        <label>${esc(t("cost"))}</label><input name="cost" type="number" step="0.01">
+        <label>${esc(t("pn"))}</label><input name="people" type="number" min="1">
+      </div>
+      <div id="timewrap"><label>${esc(t("time"))}</label><input name="time" type="time"></div>
       ${isAdmin() ? `<label>${esc(t("vis"))}</label>
       <select name="vis"><option value="private">${esc(t("v_private"))}</option><option value="family" selected>${esc(t("v_family"))}</option></select>
       <label>${esc(t("assignedto"))}</label>
@@ -500,16 +547,45 @@ function renderModal(){
   el.querySelector("#addform").onsubmit = onAddSubmit;
   el.onclick = (e)=>{ if (e.target===el){ S.modal=null; render(); } };
 }
+function onAddCategoryChange(cat){
+  const isTrip = cat==="trip", isLocal = cat==="local_trip";
+  document.getElementById("titlewrap").style.display = (isTrip||isLocal) ? "none" : "";
+  document.getElementById("tripfields").style.display = isTrip ? "" : "none";
+  document.getElementById("localfields").style.display = isLocal ? "" : "none";
+  document.getElementById("enddatewrap").style.display = (isTrip||isLocal) ? "" : "none";
+  document.getElementById("tripextra").style.display = (isTrip||isLocal) ? "" : "none";
+  document.getElementById("timewrap").style.display = (isTrip||isLocal) ? "none" : "";
+  document.getElementById("addform").title.required = !(isTrip||isLocal);
+}
 async function onAddSubmit(e){
   e.preventDefault();
   const f = new FormData(e.target);
+  const cat = f.get("category");
   const assigned = isAdmin() ? Array.from(e.target.assign?.selectedOptions||[]).map(o=>o.value) : [];
-  const isPrivate = isAdmin() ? (f.get("vis")==="private") : true;
-  const { error } = await sb.from("entries").insert({
-    family_id: S.activeFamilyId, kind: f.get("category"), category: f.get("category"),
-    title: f.get("title"), entry_date: f.get("date"), entry_time: f.get("time")||null,
-    is_private: isPrivate, assigned_to: assigned, created_by: S.session.user.id
-  });
+  const isPrivate = isAdmin() ? (f.get("vis")==="private") : (cat==="trip"||cat==="local_trip" ? true : true);
+  const row = {
+    family_id: S.activeFamilyId, kind: (cat==="trip"||cat==="local_trip") ? "event" : cat, category: cat,
+    entry_date: f.get("date"), is_private: isPrivate, assigned_to: assigned, created_by: S.session.user.id
+  };
+  if (cat === "trip"){
+    const countries = (f.get("countries")||"").split(",").map(s=>s.trim()).filter(Boolean);
+    row.title = t("trip") + (countries.length ? " — " + countries.join(", ") : "");
+    row.countries = countries;
+    row.end_date = f.get("enddate") || f.get("date");
+    row.cost = f.get("cost") ? parseFloat(f.get("cost")) : null;
+    row.people_count = f.get("people") ? parseInt(f.get("people"),10) : null;
+  } else if (cat === "local_trip"){
+    const lt = f.get("ltype");
+    row.title = t("ltrip") + " — " + t("l_"+lt);
+    row.local_trip_type = lt;
+    row.end_date = f.get("enddate") || f.get("date");
+    row.cost = f.get("cost") ? parseFloat(f.get("cost")) : null;
+    row.people_count = f.get("people") ? parseInt(f.get("people"),10) : null;
+  } else {
+    row.title = f.get("title");
+    row.entry_time = f.get("time") || null;
+  }
+  const { error } = await sb.from("entries").insert(row);
   if (error){ alert(error.message); return; }
   S.modal = null;
   await loadFamilyData();
