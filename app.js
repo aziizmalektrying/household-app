@@ -9,7 +9,7 @@
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ---------- icons (same set as the design-approved demo) -------------------
-const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/><path d=\"M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1l1.4-6.3H6.4\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>"};
+const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/><path d=\"M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1l1.4-6.3H6.4\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","link":"<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>"};
 function icn(n,z){return `<svg class="i i-${n}" width="${z||18}" height="${z||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]||""}</svg>`}
 const LOGO = '<svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 3.5 11v16.5a2 2 0 0 0 2 2h21a2 2 0 0 0 2-2V11z" fill="var(--pr)"/><g fill="var(--prt)"><rect x="8.5" y="15" width="4.2" height="4.2" rx="1"/><rect x="13.9" y="15" width="4.2" height="4.2" rx="1"/><rect x="19.3" y="15" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="8.5" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="13.9" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="19.3" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/></g></svg>';
 
@@ -31,7 +31,7 @@ const T = {
     err_login:"تعذّر الدخول، تأكد من البريد وكلمة المرور.",err_signup:"تعذّر إنشاء الحساب.",
     err_code:"كود غير صحيح أو منتهي.",checkmail:"تحقق من بريدك لتأكيد الحساب ثم سجّل الدخول.",
     assignedto:"مسندة إلى",createdby:"بواسطة",noentries:"لا توجد عناصر",switchfam:"تبديل العائلة",
-    cartTab:"السلات",c_item:"الغرض",c_note:"ملاحظة (اختياري)",c_add:"إضافة للسلة",c_empty:"السلة فاضية",
+    cartTab:"السلات",c_item:"الغرض",c_qty:"الكمية",c_note:"ملاحظة أو رابط (اختياري)",c_add:"إضافة للسلة",c_empty:"السلة فاضية",
     c_order:"تم الطلب",c_pick:"علّم الأغراض اللي حصلتها، ثم اضغط تم الطلب.",c_hist:"الطلبيات السابقة",
     c_new:"سلة جديدة",c_name:"اسم السلة",c_del:"حذف",c_public:"عامة (كل العائلة)",c_priv:"خاصة",
     delfam:"حذف هذي العائلة",delfamsure:"تأكيد؟ راح تنحذف كل بياناتها نهائيًا.",myfams:"عائلاتي",
@@ -52,7 +52,7 @@ const T = {
     err_login:"Could not sign in, check your email and password.",err_signup:"Could not create the account.",
     err_code:"Invalid or expired code.",checkmail:"Check your email to confirm the account, then sign in.",
     assignedto:"Assigned to",createdby:"by",noentries:"No entries",switchfam:"Switch family",
-    cartTab:"Carts",c_item:"Item",c_note:"Note (optional)",c_add:"Add to cart",c_empty:"Cart is empty",
+    cartTab:"Carts",c_item:"Item",c_qty:"Qty",c_note:"Note or link (optional)",c_add:"Add to cart",c_empty:"Cart is empty",
     c_order:"Mark ordered",c_pick:"Tick what you found, then press Mark ordered.",c_hist:"Past orders",
     c_new:"New cart",c_name:"Cart name",c_del:"Delete",c_public:"Public (whole family)",c_priv:"Private",
     delfam:"Delete this family",delfamsure:"Confirm? All its data will be permanently deleted.",myfams:"My families",
@@ -355,12 +355,14 @@ function viewCarts(){
       <h3>${icn("cart",18)} ${esc(cart.name)} ${isAdmin()?`<button style="margin-inline-start:auto" onclick="deleteCart('${cart.id}')">${icn("trash",16)}</button>`:""}</h3>
       ${active.length ? active.map(i => `
         <div class="row">
-          <span><input type="checkbox" ${i.found_it?"checked":""} onchange="toggleFound('${i.id}',this.checked)"> ${esc(i.label)}</span>
+          <span><input type="checkbox" ${i.found_it?"checked":""} onchange="toggleFound('${i.id}',this.checked)"> ${esc(i.label)}${i.qty>1?` <span class="tag">×${i.qty}</span>`:""}${noteHtml(i.note)}</span>
           ${isAdmin()||i.added_by===mm.id ? `<button onclick="deleteCartItem('${i.id}')">${icn("x",14)}</button>` : ""}
         </div>`).join("") : `<p class="mu">${esc(t("c_empty"))}</p>`}
       ${canAddTo(cart) ? `
-      <form onsubmit="return addCartItem(event,'${cart.id}')" style="display:flex;gap:6px;margin-top:8px">
-        <input name="label" placeholder="${esc(t("c_item"))}" required style="flex:1">
+      <form onsubmit="return addCartItem(event,'${cart.id}')" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+        <input name="label" placeholder="${esc(t("c_item"))}" required style="flex:2;min-width:100px">
+        <input name="qty" type="number" min="1" value="1" placeholder="${esc(t("c_qty"))}" style="width:70px">
+        <input name="note" placeholder="${esc(t("c_note"))}" style="flex:1;min-width:140px">
         <button class="p" type="submit">${icn("plus",16)}</button>
       </form>` : ""}
       ${canOrder(cart) && active.some(i=>i.found_it) ? `<button style="margin-top:10px" class="p" onclick="markOrdered('${cart.id}')">${icn("check",16)} ${esc(t("c_order"))}</button>` : ""}
@@ -372,12 +374,21 @@ function viewCarts(){
   html += `<button class="p" onclick="openNewCartModal()">${icn("plus",16)} ${esc(t("c_new"))}</button>`;
   return html;
 }
+function noteHtml(note){
+  if (!note) return "";
+  const isLink = /^https?:\/\//i.test(note.trim());
+  return isLink
+    ? ` <a href="${esc(note.trim())}" target="_blank" rel="noopener" style="color:var(--pr)">${icn("link",13)} ${esc(note.slice(0,30))}</a>`
+    : ` <span class="mu">— ${esc(note)}</span>`;
+}
 async function addCartItem(e, cartId){
   e.preventDefault();
   const mm = myMembership();
   const label = e.target.label.value.trim();
+  const qty = parseInt(e.target.qty.value, 10) || 1;
+  const note = e.target.note.value.trim();
   if (!label) return false;
-  await sb.from("cart_items").insert({ cart_id: cartId, label, added_by: mm.id });
+  await sb.from("cart_items").insert({ cart_id: cartId, label, qty, note: note || null, added_by: mm.id });
   e.target.reset();
   await loadFamilyData(); render();
   return false;
