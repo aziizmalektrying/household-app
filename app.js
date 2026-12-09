@@ -942,7 +942,13 @@ function viewSettings(){
       </div>`).join("")}
     </div>
     <div class="card" id="invitecard"><h3>${esc(t("invite"))}</h3>
-      <button class="p" onclick="genInvite('member')">${icn("key",16)} ${esc(t("invitegen"))}</button>
+      <label>${esc(t("role"))}</label>
+      <select id="inviterole">
+        <option value="member">${esc(t("roles")["member"])}</option>
+        <option value="assistant">${esc(t("roles")["assistant"])}</option>
+        <option value="asst_manager">${esc(t("roles")["asst_manager"])}</option>
+      </select>
+      <button class="p" style="margin-top:8px" onclick="genInvite(document.getElementById('inviterole').value)">${icn("key",16)} ${esc(t("invitegen"))}</button>
       <p class="mu">${esc(t("invitenote"))}</p>
       <div id="invcode"></div>
     </div>`;
