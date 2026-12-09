@@ -9,7 +9,7 @@
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ---------- icons (same set as the design-approved demo) -------------------
-const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>"};
+const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/><path d=\"M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1l1.4-6.3H6.4\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>"};
 function icn(n,z){return `<svg class="i i-${n}" width="${z||18}" height="${z||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]||""}</svg>`}
 const LOGO = '<svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 3.5 11v16.5a2 2 0 0 0 2 2h21a2 2 0 0 0 2-2V11z" fill="var(--pr)"/><g fill="var(--prt)"><rect x="8.5" y="15" width="4.2" height="4.2" rx="1"/><rect x="13.9" y="15" width="4.2" height="4.2" rx="1"/><rect x="19.3" y="15" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="8.5" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="13.9" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="19.3" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/></g></svg>';
 
@@ -31,6 +31,10 @@ const T = {
     err_login:"تعذّر الدخول، تأكد من البريد وكلمة المرور.",err_signup:"تعذّر إنشاء الحساب.",
     err_code:"كود غير صحيح أو منتهي.",checkmail:"تحقق من بريدك لتأكيد الحساب ثم سجّل الدخول.",
     assignedto:"مسندة إلى",createdby:"بواسطة",noentries:"لا توجد عناصر",switchfam:"تبديل العائلة",
+    cartTab:"السلات",c_item:"الغرض",c_note:"ملاحظة (اختياري)",c_add:"إضافة للسلة",c_empty:"السلة فاضية",
+    c_order:"تم الطلب",c_pick:"علّم الأغراض اللي حصلتها، ثم اضغط تم الطلب.",c_hist:"الطلبيات السابقة",
+    c_new:"سلة جديدة",c_name:"اسم السلة",c_del:"حذف",c_public:"عامة (كل العائلة)",c_priv:"خاصة",
+    delfam:"حذف هذي العائلة",delfamsure:"تأكيد؟ راح تنحذف كل بياناتها نهائيًا.",myfams:"عائلاتي",
   },
   en:{app:"Household Calendar",cal:"Calendar",my:"My Tasks",ev:"Evaluation",set:"Settings",
     task:"Task",event:"Event",note:"Note",add:"Add",save:"Save",cancel:"Cancel",none:"Nothing on this day",
@@ -48,6 +52,10 @@ const T = {
     err_login:"Could not sign in, check your email and password.",err_signup:"Could not create the account.",
     err_code:"Invalid or expired code.",checkmail:"Check your email to confirm the account, then sign in.",
     assignedto:"Assigned to",createdby:"by",noentries:"No entries",switchfam:"Switch family",
+    cartTab:"Carts",c_item:"Item",c_note:"Note (optional)",c_add:"Add to cart",c_empty:"Cart is empty",
+    c_order:"Mark ordered",c_pick:"Tick what you found, then press Mark ordered.",c_hist:"Past orders",
+    c_new:"New cart",c_name:"Cart name",c_del:"Delete",c_public:"Public (whole family)",c_priv:"Private",
+    delfam:"Delete this family",delfamsure:"Confirm? All its data will be permanently deleted.",myfams:"My families",
   }
 };
 
@@ -75,6 +83,8 @@ let S = {
   entries: [],
   completions: [],
   evaluations: [],
+  carts: [],
+  cartItems: [],
   authMode: "signin",
   authErr: "",
   onboardMode: "create",
@@ -91,7 +101,7 @@ function root(){ return document.getElementById("root"); }
 function render(){
   document.documentElement.lang = S.lang;
   document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
-  document.querySelectorAll(".modal").forEach(m => m.remove());
+  document.querySelectorAll(".modal").forEach(m => m.remove()); // clear any modal left over from the previous render
   if (!S.session) return renderAuth();
   if (!myMembership()) return renderOnboard();
   renderApp();
@@ -184,7 +194,7 @@ async function onOnboardSubmit(e){
 
 function renderApp(){
   const mm = myMembership();
-  const tabs = [["cal","cal",t("cal")],["my","checkc",t("my")]];
+  const tabs = [["cal","cal",t("cal")],["my","checkc",t("my")],["cart","cart",t("cartTab")]];
   if (isAdmin()) tabs.push(["ev","eval",t("ev")]);
   tabs.push(["set","set",t("set")]);
   root().innerHTML = `
@@ -200,6 +210,7 @@ function renderApp(){
   const app = document.getElementById("app");
   if (S.tab==="cal") app.innerHTML = viewCalendar();
   else if (S.tab==="my") app.innerHTML = viewMy();
+  else if (S.tab==="cart") app.innerHTML = viewCarts();
   else if (S.tab==="ev") app.innerHTML = isAdmin() ? viewEval() : `<div class="card">${esc(t("denied"))}</div>`;
   else if (S.tab==="set") app.innerHTML = viewSettings();
   if (S.modal) renderModal();
@@ -324,6 +335,88 @@ async function setEval(memberId, value){
   await loadFamilyData(); render();
 }
 
+// ---------- Carts tab ---------------------------------------------------------
+function canOrder(cart){
+  const mm = myMembership();
+  return isAdmin() || (cart.orderers||[]).includes(mm.id);
+}
+function canAddTo(cart){
+  const mm = myMembership();
+  return isAdmin() || cart.is_public || (cart.participants||[]).includes(mm.id);
+}
+function viewCarts(){
+  const mm = myMembership();
+  let html = "";
+  S.carts.forEach(cart => {
+    const items = S.cartItems.filter(i => i.cart_id===cart.id);
+    const active = items.filter(i=>!i.ordered);
+    const past = items.filter(i=>i.ordered);
+    html += `<div class="card">
+      <h3>${icn("cart",18)} ${esc(cart.name)} ${isAdmin()?`<button style="margin-inline-start:auto" onclick="deleteCart('${cart.id}')">${icn("trash",16)}</button>`:""}</h3>
+      ${active.length ? active.map(i => `
+        <div class="row">
+          <span><input type="checkbox" ${i.found_it?"checked":""} onchange="toggleFound('${i.id}',this.checked)"> ${esc(i.label)}</span>
+          ${isAdmin()||i.added_by===mm.id ? `<button onclick="deleteCartItem('${i.id}')">${icn("x",14)}</button>` : ""}
+        </div>`).join("") : `<p class="mu">${esc(t("c_empty"))}</p>`}
+      ${canAddTo(cart) ? `
+      <form onsubmit="return addCartItem(event,'${cart.id}')" style="display:flex;gap:6px;margin-top:8px">
+        <input name="label" placeholder="${esc(t("c_item"))}" required style="flex:1">
+        <button class="p" type="submit">${icn("plus",16)}</button>
+      </form>` : ""}
+      ${canOrder(cart) && active.some(i=>i.found_it) ? `<button style="margin-top:10px" class="p" onclick="markOrdered('${cart.id}')">${icn("check",16)} ${esc(t("c_order"))}</button>` : ""}
+      ${past.length ? `<details style="margin-top:10px"><summary class="mu">${esc(t("c_hist"))} (${past.length})</summary>
+        ${past.map(i=>`<div class="row"><span>${esc(i.label)}</span><span class="mu">${i.ordered_at?i.ordered_at.slice(0,10):""}</span></div>`).join("")}
+      </details>` : ""}
+    </div>`;
+  });
+  html += `<button class="p" onclick="openNewCartModal()">${icn("plus",16)} ${esc(t("c_new"))}</button>`;
+  return html;
+}
+async function addCartItem(e, cartId){
+  e.preventDefault();
+  const mm = myMembership();
+  const label = e.target.label.value.trim();
+  if (!label) return false;
+  await sb.from("cart_items").insert({ cart_id: cartId, label, added_by: mm.id });
+  e.target.reset();
+  await loadFamilyData(); render();
+  return false;
+}
+async function toggleFound(itemId, found){
+  await sb.from("cart_items").update({ found_it: found }).eq("id", itemId);
+  await loadFamilyData(); render();
+}
+async function deleteCartItem(itemId){
+  await sb.from("cart_items").delete().eq("id", itemId);
+  await loadFamilyData(); render();
+}
+async function markOrdered(cartId){
+  if (!confirm(t("c_order")+"?")) return;
+  const ids = S.cartItems.filter(i=>i.cart_id===cartId && i.found_it && !i.ordered).map(i=>i.id);
+  if (!ids.length) return;
+  await sb.from("cart_items").update({ ordered: true, ordered_at: new Date().toISOString() }).in("id", ids);
+  await loadFamilyData(); render();
+}
+async function deleteCart(cartId){
+  if (!confirm("?")) return;
+  await sb.from("carts").delete().eq("id", cartId);
+  await loadFamilyData(); render();
+}
+function openNewCartModal(){ S.modal = "newcart"; render(); }
+async function onNewCartSubmit(e){
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const mm = myMembership();
+  const isPublic = f.get("vis") === "public";
+  await sb.from("carts").insert({
+    family_id: S.activeFamilyId, name: f.get("name"), is_public: isPublic,
+    participants: isPublic ? [] : [mm.id], orderers: isAdmin() ? [] : [mm.id],
+    created_by: S.session.user.id
+  });
+  S.modal = null;
+  await loadFamilyData(); render();
+}
+
 // ---------- Settings tab -----------------------------------------------------
 function viewSettings(){
   const mm = myMembership();
@@ -336,6 +429,12 @@ function viewSettings(){
       </select>` : ""}
     <button style="margin-top:14px" onclick="signOut()">${icn("lock",16)} ${esc(t("signout"))}</button>
   </div>
+  ${isAdmin() ? `<div class="card"><h3>${esc(t("myfams"))}</h3>
+    ${S.memberships.filter(m=>m.role==="manager").map(m=>`
+      <div class="row"><span>${esc(m.display_name)}</span>
+        <button onclick="deleteFamily('${m.family_id}')">${icn("trash",16)} ${esc(t("delfam"))}</button>
+      </div>`).join("")}
+  </div>` : ""}
   ${isAdmin() ? `<div class="card" id="invitecard"><h3>${esc(t("invite"))}</h3>
     <button class="p" onclick="genInvite()">${icn("key",16)} ${esc(t("invitegen"))}</button>
     <p class="mu">${esc(t("invitenote"))}</p>
@@ -347,6 +446,15 @@ async function genInvite(){
   if (error){ alert(error.message); return; }
   document.getElementById("invcode").innerHTML = `<p class="card" style="font-size:22px;letter-spacing:3px;text-align:center">${esc(data)}</p>`;
 }
+async function deleteFamily(familyId){
+  if (!confirm(t("delfamsure"))) return;
+  const { error } = await sb.from("families").delete().eq("id", familyId);
+  if (error){ alert(error.message); return; }
+  if (S.activeFamilyId === familyId) S.activeFamilyId = null;
+  await loadMemberships();
+  await loadFamilyData();
+  render();
+}
 async function switchFamily(familyId){
   S.activeFamilyId = familyId;
   localStorage.setItem("hh_active_family", familyId);
@@ -357,6 +465,7 @@ async function switchFamily(familyId){
 // ---------- Add-entry modal --------------------------------------------------
 function openAddModal(){ S.modal = "add"; render(); }
 function renderModal(){
+  if (S.modal === "newcart") return renderNewCartModal();
   if (S.modal !== "add") return;
   const mm = myMembership();
   const el = document.createElement("div");
@@ -395,6 +504,22 @@ async function onAddSubmit(e){
   await loadFamilyData();
   render();
 }
+function renderNewCartModal(){
+  const el = document.createElement("div");
+  el.className = "modal";
+  el.innerHTML = `<div>
+    <h3>${esc(t("c_new"))} <button style="margin-inline-start:auto" onclick="S.modal=null;render()">${icn("x",16)}</button></h3>
+    <form id="newcartform">
+      <label>${esc(t("c_name"))}</label><input name="name" required>
+      <label>${esc(t("vis"))}</label>
+      <select name="vis"><option value="public">${esc(t("c_public"))}</option><option value="private">${esc(t("c_priv"))}</option></select>
+      <button class="p" type="submit" style="width:100%;margin-top:14px">${esc(t("save"))}</button>
+    </form>
+  </div>`;
+  document.body.appendChild(el);
+  el.querySelector("#newcartform").onsubmit = onNewCartSubmit;
+  el.onclick = (e)=>{ if (e.target===el){ S.modal=null; render(); } };
+}
 async function deleteEntry(id){
   if (!confirm("?")) return;
   await sb.from("entries").delete().eq("id", id);
@@ -411,14 +536,20 @@ async function loadMemberships(){
 }
 async function loadFamilyData(){
   if (!S.activeFamilyId) return;
-  const [{data: members}, {data: entries}, {data: completions}] = await Promise.all([
+  const [{data: members}, {data: entries}, {data: completions}, {data: carts}] = await Promise.all([
     sb.from("memberships").select("*").eq("family_id", S.activeFamilyId),
     sb.from("entries").select("*").eq("family_id", S.activeFamilyId),
     sb.from("completions").select("*"),
+    sb.from("carts").select("*").eq("family_id", S.activeFamilyId).eq("archived", false),
   ]);
   S.members = members || [];
   S.entries = (entries || []).map(e => ({...e, assigned_to: e.assigned_to||[]}));
   S.completions = completions || [];
+  S.carts = carts || [];
+  if (S.carts.length){
+    const { data: items } = await sb.from("cart_items").select("*").in("cart_id", S.carts.map(c=>c.id));
+    S.cartItems = items || [];
+  } else S.cartItems = [];
   if (isAdmin()){
     const { data: evals } = await sb.from("evaluations").select("*").eq("family_id", S.activeFamilyId);
     S.evaluations = evals || [];
