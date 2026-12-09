@@ -9,7 +9,7 @@
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ---------- icons (same set as the design-approved demo) -------------------
-const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/><path d=\"M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1l1.4-6.3H6.4\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","shield":"<path d=\"M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z\"/><path d=\"M9 12l2 2 4-4\"/>","wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z\"/>","car":"<path d=\"M4 16.5v-4l2-5.5h12l2 5.5v4zM4 12.5h16M6.5 16.5V19M17.5 16.5V19\"/>","bulb":"<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>","snow":"<path d=\"M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4 12 6l2.5-2M9.5 20l2.5-2 2.5 2\"/>","clip":"<path d=\"M20 11.5l-7.7 7.7a5 5 0 0 1-7-7l8-8a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.4-7.3\"/>","plane":"<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>","tent":"<path d=\"M2.5 20h19M4 20 12 5l8 15M12 5v15M9.5 20 12 14.5 14.5 20\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z\"/>","link":"<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>","star":"<path d=\"M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z\"/>","monitor":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/>","smile":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 14.5c1.8 2 5.2 2 7 0M9 10h.01M15 10h.01\"/>","palette":"<path d=\"M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z\"/><circle cx=\"7.5\" cy=\"11\" r=\"1\"/><circle cx=\"10.5\" cy=\"7.5\" r=\"1\"/><circle cx=\"15\" cy=\"8\" r=\"1\"/>"};
+const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/><path d=\"M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1l1.4-6.3H6.4\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","shield":"<path d=\"M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z\"/><path d=\"M9 12l2 2 4-4\"/>","wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z\"/>","car":"<path d=\"M4 16.5v-4l2-5.5h12l2 5.5v4zM4 12.5h16M6.5 16.5V19M17.5 16.5V19\"/>","bulb":"<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>","snow":"<path d=\"M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4 12 6l2.5-2M9.5 20l2.5-2 2.5 2\"/>","clip":"<path d=\"M20 11.5l-7.7 7.7a5 5 0 0 1-7-7l8-8a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.4-7.3\"/>","plane":"<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>","tent":"<path d=\"M2.5 20h19M4 20 12 5l8 15M12 5v15M9.5 20 12 14.5 14.5 20\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z\"/>","link":"<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>","star":"<path d=\"M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z\"/>","monitor":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/>","smile":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 14.5c1.8 2 5.2 2 7 0M9 10h.01M15 10h.01\"/>","palette":"<path d=\"M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z\"/><circle cx=\"7.5\" cy=\"11\" r=\"1\"/><circle cx=\"10.5\" cy=\"7.5\" r=\"1\"/><circle cx=\"15\" cy=\"8\" r=\"1\"/>","box":"<path d=\"M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z\"/><path d=\"M3.5 7.5 12 12l8.5-4.5M12 12v9\"/>"};
 function icn(n,z){return `<svg class="i i-${n}" width="${z||18}" height="${z||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]||""}</svg>`}
 const LOGO = '<svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 3.5 11v16.5a2 2 0 0 0 2 2h21a2 2 0 0 0 2-2V11z" fill="var(--pr)"/><g fill="var(--prt)"><rect x="8.5" y="15" width="4.2" height="4.2" rx="1"/><rect x="13.9" y="15" width="4.2" height="4.2" rx="1"/><rect x="19.3" y="15" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="8.5" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="13.9" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="19.3" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/></g></svg>';
 
@@ -54,6 +54,7 @@ const T = {
     kids_t:"وضع الطفل",kid_on:"تفعيل وضع الطفل",kid_cal:"إظهار التقويم",kid_none:"ما فيه أعضاء",
     walls_t:"حسابات الحائط",w_new:"إضافة حساب حائط",w_name:"اسم الحساب (مثال: حائط المطبخ)",w_tabs:"التبويبات الظاهرة",w_note:"الحساب يعرض الأغراض والتقويم العام فقط.",
     cwell:"أحسنت! خلّصت كل مهامك 🎉",ctitle:"مهامي اليوم",colors:"الألوان",reset:"استعادة الافتراضي",accts:"الحسابات",cur:"الحالي",switch:"تبديل",myfam:"عائلتي",warranty:"كفالة",
+    nt:"الإشعارات",noreq:"لا يوجد شيء الآن",newt:"مهام مسندة لك اليوم",notif_t:"إشعارات الجوال",notif_on:"تفعيل الإشعارات على هذا الجهاز",notif_ios:"بالآيفون: لازم تكون أضفت الموقع للشاشة الرئيسية أول، وتفتحه من الأيقونة (مو من سفاري) عشان يشتغل هذا الخيار.",notif_denied:"الإذن مرفوض من إعدادات الجهاز. فعّله من إعدادات النظام.",notif_err:"ما قدرنا نفعّل الإشعارات على هذا الجهاز.",
   },
   en:{app:"Household Calendar",cal:"Calendar",my:"My Tasks",ev:"Evaluation",set:"Settings",
     task:"Task",event:"Event",note:"Note",add:"Add",save:"Save",cancel:"Cancel",none:"Nothing on this day",
@@ -94,6 +95,7 @@ const T = {
     kids_t:"Child mode",kid_on:"Child mode",kid_cal:"Show calendar",kid_none:"No members",
     walls_t:"Wall displays",w_new:"Add wall display",w_name:"Account name (e.g. Kitchen wall)",w_tabs:"Visible tabs",w_note:"Shows only carts and the public calendar.",
     cwell:"Great job! All tasks done 🎉",ctitle:"My tasks today",colors:"Colors",reset:"Reset",accts:"Accounts",cur:"Current",switch:"Switch",myfam:"My family",warranty:"Warranty",
+    nt:"Notifications",noreq:"Nothing right now",newt:"Tasks assigned to you today",notif_t:"Push notifications",notif_on:"Enable notifications on this device",notif_ios:"On iPhone: the site must already be added to the Home Screen, and opened from that icon (not Safari), for this to work.",notif_denied:"Permission was denied in device settings. Enable it from system settings.",notif_err:"Couldn't enable notifications on this device.",
   },
   hi:{app:"घर का कैलेंडर",cal:"कैलेंडर",my:"मेरे कार्य",ev:"मूल्यांकन",set:"सेटिंग्स",
     task:"कार्य",event:"कार्यक्रम",note:"नोट",add:"जोड़ें",save:"सहेजें",cancel:"रद्द करें",none:"आज कुछ नहीं है",
@@ -332,6 +334,45 @@ async function setTheme(key, val){
   await sb.from("memberships").update({ [key]: val }).eq("id", mm.id);
 }
 try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ()=>applyTheme()); }catch(e){}
+
+// ---------- Push notifications --------------------------------------------
+function urlBase64ToUint8Array(base64String){
+  const padding = "=".repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding).replace(/-/g,"+").replace(/_/g,"/");
+  const raw = atob(base64);
+  return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
+}
+function notifSupported(){ return "serviceWorker" in navigator && "PushManager" in window && typeof Notification !== "undefined"; }
+function notifBody(){
+  if (!notifSupported()) return `<p class="mu">${esc(t("notif_err"))}</p>`;
+  const perm = Notification.permission;
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  let h = "";
+  if (perm === "granted") h += `<div class="row"><span>✅ ${esc(t("notif_on"))}</span></div>`;
+  else if (perm === "denied") h += `<p class="mu">${esc(t("notif_denied"))}</p>`;
+  else h += `<button onclick="enableNotifications()">${icn("bell",16)} ${esc(t("notif_on"))}</button>`;
+  if (isIOS && !isStandalone) h += `<p class="mu" style="margin-top:10px">${esc(t("notif_ios"))}</p>`;
+  return h;
+}
+async function enableNotifications(){
+  if (!notifSupported()){ alert(t("notif_err")); return; }
+  try{
+    const reg = await navigator.serviceWorker.register("/sw.js");
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted"){ render(); return; }
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY) });
+    const j = sub.toJSON();
+    const mm = myMembership();
+    await sb.from("push_subscriptions").upsert({
+      member_id: mm.id, family_id: S.activeFamilyId,
+      endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth
+    }, { onConflict: "endpoint" });
+    render();
+  }catch(e){ alert(t("notif_err")); }
+}
+
 function themeBody(){
   const mm = myMembership();
   const c = (mm && mm.theme_hue) || "teal", m = (mm && mm.theme_mode) || "auto", fs = (mm && mm.calendar_font_px) || 10;
@@ -495,11 +536,13 @@ async function onOnboardSubmit(e){
 function renderApp(){
   const mm = myMembership();
   const tabs = tabsFor();
-  if (!tabs.find(x=>x[0]===S.tab)) S.tab = tabs[0][0];
+  if (!tabs.find(x=>x[0]===S.tab) && S.tab!=="nt") S.tab = tabs[0][0];
+  const nCount = isWall() ? 0 : notifCount();
   root().innerHTML = `
   <header>
     <b id="ttl">${LOGO}<span>${esc(t("app"))}</span></b>
-    ${isWall() ? "" : `<select onchange="S.lang=this.value;localStorage.setItem('hh_lang',S.lang);render()">
+    ${isWall() ? "" : `<button id="bell" onclick="S.tab='nt';render()" style="position:relative">${icn("bell",20)}${nCount?`<span style="position:absolute;top:-4px;inset-inline-end:-4px;background:#dc2626;color:#fff;border-radius:99px;font-size:10px;min-width:16px;height:16px;line-height:16px;text-align:center;padding:0 3px">${nCount}</span>`:""}</button>
+    <select onchange="S.lang=this.value;localStorage.setItem('hh_lang',S.lang);render()">
       ${LANGS.map(([code,label])=>`<option value="${code}" ${S.lang===code?"selected":""}>${label}</option>`).join("")}
     </select>`}
   </header>
@@ -511,6 +554,7 @@ function renderApp(){
   else if (S.tab==="cart") app.innerHTML = viewCarts();
   else if (S.tab==="ev") app.innerHTML = isAdmin() ? viewEval() : `<div class="card">${esc(t("denied"))}</div>`;
   else if (S.tab==="set") app.innerHTML = viewSettings();
+  else if (S.tab==="nt") app.innerHTML = viewNotifications();
   if (S.modal) renderModal();
 }
 
@@ -924,6 +968,7 @@ function viewSettings(){
       </select>` : ""}
     <button style="margin-top:14px" onclick="signOut()">${icn("lock",16)} ${esc(t("signout"))}</button>
   </div>`;
+  h += acc("notif", icn("bell",20)+"<span>"+esc(t("notif_t"))+"</span>", notifBody());
   h += acc("simple", icn("type",20)+"<span>"+esc(t("simple_t"))+"</span>", simpleBody(mm));
   if (isAdmin()){
     h += acc("perm", icn("key",20)+"<span>"+esc(t("perm_t"))+"</span>", permBody());
@@ -1047,6 +1092,41 @@ function viewChild(){
       <div class="ck">${isDone(e)?icn("check",28):icn("circle",28)}</div>
     </div>`).join("")}</div>` : `<p class="mu">${esc(t("none"))}</p>`;
   return h;
+}
+
+// ---------- Notifications (bell) ----------------------------------------------
+function myNotifications(){
+  const mm = myMembership();
+  const items = [];
+  if (!isChild()){
+    S.entries.filter(e => (e.assigned_to||[]).includes(mm.id) && e.entry_date===TD).forEach(e => {
+      const done = (S.completions||[]).some(c=>c.entry_id===e.id && c.member_id===mm.id && c.occurrence_date===TD && c.done);
+      if (!done) items.push({ kind:"task", icon:"checkc", text: e.title });
+    });
+  }
+  if (isAdmin()){
+    S.entries.filter(e=>e.category==="warranty").forEach(w=>{
+      const end = addMonths(w.entry_date, w.recur_months||12), n = daysBetween(TD, end);
+      if (n>=0 && n<=(w.remind_days||30)) items.push({ kind:"warranty", icon:"shield", text: `${w.title} — ${t("ends")} ${end}` });
+    });
+    S.entries.filter(e=>e.category==="maintenance").forEach(m=>{
+      const due = m.maint_due || addMonths(m.entry_date||TD, m.recur_months||0), n = daysBetween(TD, due);
+      if (n<=(m.remind_days||7)) items.push({ kind:"maint", icon:"wrench", text: `${m.title} — ${t("due")} ${due}` });
+    });
+  }
+  (S.cartItems||[]).filter(i=>i.ordered && i.ordered_at && daysBetween(i.ordered_at.slice(0,10), TD)<=3).forEach(i=>{
+    const cart = S.carts.find(c=>c.id===i.cart_id);
+    if (cart && (isAdmin() || cart.is_public || (cart.participants||[]).includes(mm.id)))
+      items.push({ kind:"order", icon:"box", text: `${cart.name}: ${t("c_item")} ${i.label}` });
+  });
+  return items;
+}
+function notifCount(){ try{ return myNotifications().length; }catch(e){ return 0; } }
+function viewNotifications(){
+  const items = myNotifications();
+  return `<div class="card"><h3>${icn("bell",18)} ${esc(t("nt"))}</h3>
+    ${items.length ? items.map(n=>`<div class="row"><div>${icn(n.icon,16)} ${esc(n.text)}</div></div>`).join("") : `<p class="mu">${esc(t("noreq"))}</p>`}
+  </div>`;
 }
 
 // ---------- Per-type colors ---------------------------------------------------
