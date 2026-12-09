@@ -91,10 +91,8 @@ function root(){ return document.getElementById("root"); }
 function render(){
   document.documentElement.lang = S.lang;
   document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll(".modal").forEach(m => m.remove());
   if (!S.session) return renderAuth();
-  if (!myMembership()) return renderOnboard();
-  renderApp();
-}
 
 function renderAuth(){
   const m = S.authMode;
