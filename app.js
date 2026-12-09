@@ -73,6 +73,7 @@ const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
 const add = (s,n) => { const d=D(s); d.setDate(d.getDate()+n); return iso(d); };
 const TD = iso(new Date());
 const LOC = { ar: "ar-u-nu-latn", en: "en-GB" };
+const COUNTRIES = [["AF", "Afghanistan", "أفغانستان"], ["AL", "Albania", "ألبانيا"], ["DZ", "Algeria", "الجزائر"], ["AD", "Andorra", "أندورا"], ["AO", "Angola", "أنغولا"], ["AR", "Argentina", "الأرجنتين"], ["AM", "Armenia", "أرمينيا"], ["AU", "Australia", "أستراليا"], ["AT", "Austria", "النمسا"], ["AZ", "Azerbaijan", "أذربيجان"], ["BH", "Bahrain", "البحرين"], ["BD", "Bangladesh", "بنغلاديش"], ["BY", "Belarus", "بيلاروسيا"], ["BE", "Belgium", "بلجيكا"], ["BZ", "Belize", "بليز"], ["BJ", "Benin", "بنين"], ["BT", "Bhutan", "بوتان"], ["BO", "Bolivia", "بوليفيا"], ["BA", "Bosnia and Herzegovina", "البوسنة والهرسك"], ["BW", "Botswana", "بوتسوانا"], ["BR", "Brazil", "البرازيل"], ["BN", "Brunei", "بروناي"], ["BG", "Bulgaria", "بلغاريا"], ["BF", "Burkina Faso", "بوركينا فاسو"], ["BI", "Burundi", "بوروندي"], ["KH", "Cambodia", "كمبوديا"], ["CM", "Cameroon", "الكاميرون"], ["CA", "Canada", "كندا"], ["CV", "Cape Verde", "الرأس الأخضر"], ["CF", "Central African Republic", "جمهورية أفريقيا الوسطى"], ["TD", "Chad", "تشاد"], ["CL", "Chile", "تشيلي"], ["CN", "China", "الصين"], ["CO", "Colombia", "كولومبيا"], ["KM", "Comoros", "جزر القمر"], ["CG", "Congo", "الكونغو"], ["CD", "DR Congo", "الكونغو الديمقراطية"], ["CR", "Costa Rica", "كوستاريكا"], ["HR", "Croatia", "كرواتيا"], ["CU", "Cuba", "كوبا"], ["CY", "Cyprus", "قبرص"], ["CZ", "Czechia", "التشيك"], ["DK", "Denmark", "الدنمارك"], ["DJ", "Djibouti", "جيبوتي"], ["DO", "Dominican Republic", "جمهورية الدومينيكان"], ["EC", "Ecuador", "الإكوادور"], ["EG", "Egypt", "مصر"], ["SV", "El Salvador", "السلفادور"], ["GQ", "Equatorial Guinea", "غينيا الاستوائية"], ["ER", "Eritrea", "إريتريا"], ["EE", "Estonia", "إستونيا"], ["SZ", "Eswatini", "إسواتيني"], ["ET", "Ethiopia", "إثيوبيا"], ["FJ", "Fiji", "فيجي"], ["FI", "Finland", "فنلندا"], ["FR", "France", "فرنسا"], ["GA", "Gabon", "الغابون"], ["GM", "Gambia", "غامبيا"], ["GE", "Georgia", "جورجيا"], ["DE", "Germany", "ألمانيا"], ["GH", "Ghana", "غانا"], ["GR", "Greece", "اليونان"], ["GT", "Guatemala", "غواتيمالا"], ["GN", "Guinea", "غينيا"], ["GY", "Guyana", "غيانا"], ["HT", "Haiti", "هايتي"], ["HN", "Honduras", "هندوراس"], ["HK", "Hong Kong", "هونغ كونغ"], ["HU", "Hungary", "المجر"], ["IS", "Iceland", "آيسلندا"], ["IN", "India", "الهند"], ["ID", "Indonesia", "إندونيسيا"], ["IR", "Iran", "إيران"], ["IQ", "Iraq", "العراق"], ["IE", "Ireland", "أيرلندا"], ["IL", "Israel", "إسرائيل"], ["IT", "Italy", "إيطاليا"], ["CI", "Côte d'Ivoire", "ساحل العاج"], ["JM", "Jamaica", "جامايكا"], ["JP", "Japan", "اليابان"], ["JO", "Jordan", "الأردن"], ["KZ", "Kazakhstan", "كازاخستان"], ["KE", "Kenya", "كينيا"], ["KW", "Kuwait", "الكويت"], ["KG", "Kyrgyzstan", "قيرغيزستان"], ["LA", "Laos", "لاوس"], ["LV", "Latvia", "لاتفيا"], ["LB", "Lebanon", "لبنان"], ["LS", "Lesotho", "ليسوتو"], ["LR", "Liberia", "ليبيريا"], ["LY", "Libya", "ليبيا"], ["LI", "Liechtenstein", "ليختنشتاين"], ["LT", "Lithuania", "ليتوانيا"], ["LU", "Luxembourg", "لوكسمبورغ"], ["MO", "Macau", "ماكاو"], ["MG", "Madagascar", "مدغشقر"], ["MW", "Malawi", "مالاوي"], ["MY", "Malaysia", "ماليزيا"], ["MV", "Maldives", "المالديف"], ["ML", "Mali", "مالي"], ["MT", "Malta", "مالطا"], ["MR", "Mauritania", "موريتانيا"], ["MU", "Mauritius", "موريشيوس"], ["MX", "Mexico", "المكسيك"], ["MD", "Moldova", "مولدوفا"], ["MC", "Monaco", "موناكو"], ["MN", "Mongolia", "منغوليا"], ["ME", "Montenegro", "الجبل الأسود"], ["MA", "Morocco", "المغرب"], ["MZ", "Mozambique", "موزمبيق"], ["MM", "Myanmar", "ميانمار"], ["NA", "Namibia", "ناميبيا"], ["NP", "Nepal", "نيبال"], ["NL", "Netherlands", "هولندا"], ["NZ", "New Zealand", "نيوزيلندا"], ["NI", "Nicaragua", "نيكاراغوا"], ["NE", "Niger", "النيجر"], ["NG", "Nigeria", "نيجيريا"], ["MK", "North Macedonia", "مقدونيا الشمالية"], ["NO", "Norway", "النرويج"], ["OM", "Oman", "عمان"], ["PK", "Pakistan", "باكستان"], ["PA", "Panama", "بنما"], ["PG", "Papua New Guinea", "بابوا غينيا الجديدة"], ["PY", "Paraguay", "باراغواي"], ["PE", "Peru", "بيرو"], ["PH", "Philippines", "الفلبين"], ["PL", "Poland", "بولندا"], ["PT", "Portugal", "البرتغال"], ["QA", "Qatar", "قطر"], ["RO", "Romania", "رومانيا"], ["RU", "Russia", "روسيا"], ["RW", "Rwanda", "رواندا"], ["SA", "Saudi Arabia", "السعودية"], ["SN", "Senegal", "السنغال"], ["RS", "Serbia", "صربيا"], ["SC", "Seychelles", "سيشل"], ["SL", "Sierra Leone", "سيراليون"], ["SG", "Singapore", "سنغافورة"], ["SK", "Slovakia", "سلوفاكيا"], ["SI", "Slovenia", "سلوفينيا"], ["SO", "Somalia", "الصومال"], ["ZA", "South Africa", "جنوب أفريقيا"], ["KR", "South Korea", "كوريا الجنوبية"], ["SS", "South Sudan", "جنوب السودان"], ["ES", "Spain", "إسبانيا"], ["LK", "Sri Lanka", "سريلانكا"], ["SD", "Sudan", "السودان"], ["SR", "Suriname", "سورينام"], ["SE", "Sweden", "السويد"], ["CH", "Switzerland", "سويسرا"], ["SY", "Syria", "سوريا"], ["TW", "Taiwan", "تايوان"], ["TJ", "Tajikistan", "طاجيكستان"], ["TZ", "Tanzania", "تنزانيا"], ["TH", "Thailand", "تايلاند"], ["TG", "Togo", "توغو"], ["TN", "Tunisia", "تونس"], ["TR", "Turkey", "تركيا"], ["TM", "Turkmenistan", "تركمانستان"], ["UG", "Uganda", "أوغندا"], ["UA", "Ukraine", "أوكرانيا"], ["AE", "United Arab Emirates", "الإمارات"], ["GB", "United Kingdom", "بريطانيا"], ["US", "United States", "أمريكا"], ["UY", "Uruguay", "أوروغواي"], ["UZ", "Uzbekistan", "أوزبكستان"], ["VU", "Vanuatu", "فانواتو"], ["VE", "Venezuela", "فنزويلا"], ["VN", "Vietnam", "فيتنام"], ["YE", "Yemen", "اليمن"], ["ZM", "Zambia", "زامبيا"], ["ZW", "Zimbabwe", "زيمبابوي"]];
 function fd(d){ try{ return D(d).toLocaleDateString(LOC[S.lang]||"en-GB",{weekday:"long",day:"numeric",month:"long"});}catch(e){return d;} }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 const t = k => (T[S.lang] && T[S.lang][k]) || T.en[k] || k;
@@ -202,7 +203,7 @@ async function onOnboardSubmit(e){
 
 function renderApp(){
   const mm = myMembership();
-  const tabs = [["cal","cal",t("cal")],["my","checkc",t("my")],["cart","cart",t("cartTab")]];
+  const tabs = [["my","checkc",t("my")],["cal","cal",t("cal")],["cart","cart",t("cartTab")]];
   if (isAdmin()) tabs.push(["ev","eval",t("ev")]);
   tabs.push(["set","set",t("set")]);
   root().innerHTML = `
@@ -265,8 +266,7 @@ function viewCalendar(){
   <div class="card">
     <h3>${esc(fd(S.sel))} <button class="p" style="margin-inline-start:auto" onclick="openAddModal()">${icn("plus",16)} ${esc(t("add"))}</button></h3>
     ${dayList(S.sel)}
-  </div>
-  ${travelSection()}`;
+  </div>`;
 }
 function categoryLabel(cat){
   if (cat==="trip") return t("trip");
@@ -319,12 +319,14 @@ function dayList(dateStr){
 }
 
 // ---------- My Tasks tab -----------------------------------------------------
+function openAddModalToday(){ S.sel = TD; openAddModal(); }
 function viewMy(){
   const mm = myMembership();
   const myTasks = S.entries.filter(e => e.category==="task" && e.entry_date===TD &&
     (e.assigned_to.includes(mm.id) || e.created_by===S.session.user.id));
-  if (!myTasks.length) return `<div class="card"><p class="mu">${esc(t("noentries"))}</p></div>`;
-  return `<div class="card"><h3>${esc(t("today"))}</h3>` + myTasks.map(e => {
+  const header = `<h3>${esc(t("today"))} <button class="p" style="margin-inline-start:auto" onclick="openAddModalToday()">${icn("plus",16)} ${esc(t("add"))}</button></h3>`;
+  if (!myTasks.length) return `<div class="card">${header}<p class="mu">${esc(t("noentries"))}</p></div>`;
+  return `<div class="card">${header}` + myTasks.map(e => {
     const c = S.completions.find(c=>c.entry_id===e.id && c.member_id===mm.id && c.occurrence_date===TD);
     const doneNow = c && c.done;
     return `<div class="row">
@@ -471,6 +473,7 @@ async function onNewCartSubmit(e){
 function viewSettings(){
   const mm = myMembership();
   return `
+  ${travelSection()}
   <div class="card">
     <h3>${esc(mm.display_name)} <span class="tag">${esc(t("roles")[mm.role]||mm.role)}</span></h3>
     ${S.memberships.length>1 ? `<label>${esc(t("switchfam"))}</label>
@@ -530,7 +533,11 @@ function renderModal(){
       </select>
       <div id="titlewrap"><label>${esc(t("title"))}</label><input name="title" required></div>
       <div id="tripfields" style="display:none">
-        <label>${esc(t("countries"))}</label><input name="countries" placeholder="${esc(t("countries_ph"))}">
+        <label>${esc(t("countries"))}</label>
+        <select name="countries" multiple size="6">
+          ${[...COUNTRIES].sort((a,b)=>(S.lang==="ar"?a[2]:a[1]).localeCompare(S.lang==="ar"?b[2]:b[1]))
+            .map(c=>`<option value="${c[0]}">${esc(S.lang==="ar"?c[2]:c[1])}</option>`).join("")}
+        </select>
       </div>
       <div id="localfields" style="display:none">
         <label>${esc(t("ltype"))}</label>
@@ -575,9 +582,10 @@ async function onAddSubmit(e){
     entry_date: f.get("date"), is_private: isPrivate, assigned_to: assigned, created_by: S.session.user.id
   };
   if (cat === "trip"){
-    const countries = (f.get("countries")||"").split(",").map(s=>s.trim()).filter(Boolean);
-    row.title = t("trip") + (countries.length ? " — " + countries.join(", ") : "");
-    row.countries = countries;
+    const codes = f.getAll("countries");
+    const names = codes.map(code => { const c = COUNTRIES.find(x=>x[0]===code); return c ? (S.lang==="ar"?c[2]:c[1]) : code; });
+    row.title = t("trip") + (names.length ? " — " + names.join("، ") : "");
+    row.countries = codes;
     row.end_date = f.get("enddate") || f.get("date");
     row.cost = f.get("cost") ? parseFloat(f.get("cost")) : null;
     row.people_count = f.get("people") ? parseInt(f.get("people"),10) : null;
