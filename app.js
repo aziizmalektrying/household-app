@@ -9,7 +9,7 @@
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ---------- icons (same set as the design-approved demo) -------------------
-const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/><path d=\"M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1l1.4-6.3H6.4\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","plane":"<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>","tent":"<path d=\"M2.5 20h19M4 20 12 5l8 15M12 5v15M9.5 20 12 14.5 14.5 20\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z\"/>","link":"<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>"};
+const IP = {"home":"<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/><path d=\"M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1l1.4-6.3H6.4\"/>","cal":"<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>","shield":"<path d=\"M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z\"/><path d=\"M9 12l2 2 4-4\"/>","wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z\"/>","car":"<path d=\"M4 16.5v-4l2-5.5h12l2 5.5v4zM4 12.5h16M6.5 16.5V19M17.5 16.5V19\"/>","bulb":"<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>","snow":"<path d=\"M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4 12 6l2.5-2M9.5 20l2.5-2 2.5 2\"/>","clip":"<path d=\"M20 11.5l-7.7 7.7a5 5 0 0 1-7-7l8-8a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.4-7.3\"/>","plane":"<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>","tent":"<path d=\"M2.5 20h19M4 20 12 5l8 15M12 5v15M9.5 20 12 14.5 14.5 20\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z\"/>","link":"<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>","eval":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2.5\"/><path d=\"M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10\"/>","set":"<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/>","bell":"<path d=\"M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2\"/><path d=\"M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c1.8.7 3 2.4 3.5 5.1\"/>","repeat":"<path d=\"M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","checkc":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.8 2.8L16.5 9\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","trash":"<path d=\"M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5\"/>","swap":"<path d=\"M4 8h15l-3-3M20 16H5l3 3\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l2.5 2.5M18.5 4.5 21 7\"/>","x":"<path d=\"M6 6l12 12M18 6 6 18\"/>","cp":"<path d=\"M15 6l-6 6 6 6\"/>","cn":"<path d=\"M9 6l6 6-6 6\"/>"};
 function icn(n,z){return `<svg class="i i-${n}" width="${z||18}" height="${z||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]||""}</svg>`}
 const LOGO = '<svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 3.5 11v16.5a2 2 0 0 0 2 2h21a2 2 0 0 0 2-2V11z" fill="var(--pr)"/><g fill="var(--prt)"><rect x="8.5" y="15" width="4.2" height="4.2" rx="1"/><rect x="13.9" y="15" width="4.2" height="4.2" rx="1"/><rect x="19.3" y="15" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="8.5" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="13.9" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/><rect x="19.3" y="20.6" width="4.2" height="4.2" rx="1" opacity=".5"/></g></svg>';
 
@@ -38,7 +38,15 @@ const T = {
     trip:"سفرة",ltrip:"رحلة",countries:"الدول",countries_ph:"مثال: تركيا، جورجيا",ltype:"نوع الرحلة",
     l_chalet:"شاليه",l_camp:"مخيم",l_kashta:"كشتة",l_other:"أخرى",to:"إلى",cost:"التكلفة (اختياري)",pn:"عدد الأشخاص (اختياري)",
     travel:"السفرات والرحلات",tcount:"العدد",tdays:"الأيام",tcost:"إجمالي التكلفة",none2:"لا يوجد شيء بعد",
-    trp:"السفرات",ltrp:"الرحلات المحلية",tcountries:"الدول المزارة",
+    trp:"السفرات",ltrp:"الرحلات المحلية",tcountries:"الدول المزارة",search:"ابحث عن دولة",
+    war:"الكفالات",mnt:"الصيانة",w_add:"إضافة كفالة",m_add:"إضافة صيانة",item:"اسم الجهاز أو الغرض",
+    pdate:"تاريخ الشراء",dur:"مدة الكفالة (بالشهور)",rem:"تنبيه قبل (أيام)",price:"السعر (اختياري)",
+    ends:"تنتهي",days:"يوم",expired:"منتهية",active:"سارية",soon:"قريباً",overdue:"متأخرة",
+    cat:"الفئة",c_car:"السيارة",c_home:"البيت",c_ac:"المكيفات",c_other:"أخرى",
+    every:"التكرار كل (شهر) — اختياري",last:"آخر مرة",next:"القادم",mdone:"تمت الآن",hist:"مرة صيانة",
+    worth:"قيمة الأجهزة",thisyear:"تكلفة هذه السنة",none2:"لا يوجد شيء بعد",del:"حذف",
+    car:"صيانة السيارة",home:"صيانة البيت",ac:"صيانة المكيفات",stats:"إحصائيات",
+    wimg:"صورة الكفالة أو الفاتورة (اختياري)",wadd:"إضافة صورة",wchg:"تغيير الصورة",close:"إغلاق",due:"الموعد",
   },
   en:{app:"Household Calendar",cal:"Calendar",my:"My Tasks",ev:"Evaluation",set:"Settings",
     task:"Task",event:"Event",note:"Note",add:"Add",save:"Save",cancel:"Cancel",none:"Nothing on this day",
@@ -63,7 +71,15 @@ const T = {
     trip:"Trip",ltrip:"Local trip",countries:"Countries",countries_ph:"e.g. Turkey, Georgia",ltype:"Trip type",
     l_chalet:"Chalet",l_camp:"Camp",l_kashta:"Kashta",l_other:"Other",to:"To",cost:"Cost (optional)",pn:"Number of people (optional)",
     travel:"Trips & local trips",tcount:"Count",tdays:"Days",tcost:"Total cost",none2:"Nothing yet",
-    trp:"Trips",ltrp:"Local trips",tcountries:"Countries visited",
+    trp:"Trips",ltrp:"Local trips",tcountries:"Countries visited",search:"Search country",
+    war:"Warranties",mnt:"Maintenance",w_add:"Add warranty",m_add:"Add maintenance",item:"Item name",
+    pdate:"Purchase date",dur:"Warranty (months)",rem:"Remind before (days)",price:"Price (optional)",
+    ends:"Ends",days:"days",expired:"Expired",active:"Active",soon:"Soon",overdue:"Overdue",
+    cat:"Category",c_car:"Car",c_home:"Home",c_ac:"AC",c_other:"Other",
+    every:"Repeat every (months) — optional",last:"Last done",next:"Next",mdone:"Done now",hist:"services",
+    worth:"Items value",thisyear:"This year cost",none2:"Nothing yet",del:"Delete",
+    car:"Car service",home:"Home maintenance",ac:"AC maintenance",stats:"Statistics",
+    wimg:"Warranty / invoice photo (optional)",wadd:"Add photo",wchg:"Change photo",close:"Close",due:"Due date",
   }
 };
 
@@ -73,7 +89,9 @@ const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
 const add = (s,n) => { const d=D(s); d.setDate(d.getDate()+n); return iso(d); };
 const TD = iso(new Date());
 const LOC = { ar: "ar-u-nu-latn", en: "en-GB" };
-const COUNTRIES = [["AF", "Afghanistan", "أفغانستان"], ["AL", "Albania", "ألبانيا"], ["DZ", "Algeria", "الجزائر"], ["AD", "Andorra", "أندورا"], ["AO", "Angola", "أنغولا"], ["AR", "Argentina", "الأرجنتين"], ["AM", "Armenia", "أرمينيا"], ["AU", "Australia", "أستراليا"], ["AT", "Austria", "النمسا"], ["AZ", "Azerbaijan", "أذربيجان"], ["BH", "Bahrain", "البحرين"], ["BD", "Bangladesh", "بنغلاديش"], ["BY", "Belarus", "بيلاروسيا"], ["BE", "Belgium", "بلجيكا"], ["BZ", "Belize", "بليز"], ["BJ", "Benin", "بنين"], ["BT", "Bhutan", "بوتان"], ["BO", "Bolivia", "بوليفيا"], ["BA", "Bosnia and Herzegovina", "البوسنة والهرسك"], ["BW", "Botswana", "بوتسوانا"], ["BR", "Brazil", "البرازيل"], ["BN", "Brunei", "بروناي"], ["BG", "Bulgaria", "بلغاريا"], ["BF", "Burkina Faso", "بوركينا فاسو"], ["BI", "Burundi", "بوروندي"], ["KH", "Cambodia", "كمبوديا"], ["CM", "Cameroon", "الكاميرون"], ["CA", "Canada", "كندا"], ["CV", "Cape Verde", "الرأس الأخضر"], ["CF", "Central African Republic", "جمهورية أفريقيا الوسطى"], ["TD", "Chad", "تشاد"], ["CL", "Chile", "تشيلي"], ["CN", "China", "الصين"], ["CO", "Colombia", "كولومبيا"], ["KM", "Comoros", "جزر القمر"], ["CG", "Congo", "الكونغو"], ["CD", "DR Congo", "الكونغو الديمقراطية"], ["CR", "Costa Rica", "كوستاريكا"], ["HR", "Croatia", "كرواتيا"], ["CU", "Cuba", "كوبا"], ["CY", "Cyprus", "قبرص"], ["CZ", "Czechia", "التشيك"], ["DK", "Denmark", "الدنمارك"], ["DJ", "Djibouti", "جيبوتي"], ["DO", "Dominican Republic", "جمهورية الدومينيكان"], ["EC", "Ecuador", "الإكوادور"], ["EG", "Egypt", "مصر"], ["SV", "El Salvador", "السلفادور"], ["GQ", "Equatorial Guinea", "غينيا الاستوائية"], ["ER", "Eritrea", "إريتريا"], ["EE", "Estonia", "إستونيا"], ["SZ", "Eswatini", "إسواتيني"], ["ET", "Ethiopia", "إثيوبيا"], ["FJ", "Fiji", "فيجي"], ["FI", "Finland", "فنلندا"], ["FR", "France", "فرنسا"], ["GA", "Gabon", "الغابون"], ["GM", "Gambia", "غامبيا"], ["GE", "Georgia", "جورجيا"], ["DE", "Germany", "ألمانيا"], ["GH", "Ghana", "غانا"], ["GR", "Greece", "اليونان"], ["GT", "Guatemala", "غواتيمالا"], ["GN", "Guinea", "غينيا"], ["GY", "Guyana", "غيانا"], ["HT", "Haiti", "هايتي"], ["HN", "Honduras", "هندوراس"], ["HK", "Hong Kong", "هونغ كونغ"], ["HU", "Hungary", "المجر"], ["IS", "Iceland", "آيسلندا"], ["IN", "India", "الهند"], ["ID", "Indonesia", "إندونيسيا"], ["IR", "Iran", "إيران"], ["IQ", "Iraq", "العراق"], ["IE", "Ireland", "أيرلندا"], ["IL", "Israel", "إسرائيل"], ["IT", "Italy", "إيطاليا"], ["CI", "Côte d'Ivoire", "ساحل العاج"], ["JM", "Jamaica", "جامايكا"], ["JP", "Japan", "اليابان"], ["JO", "Jordan", "الأردن"], ["KZ", "Kazakhstan", "كازاخستان"], ["KE", "Kenya", "كينيا"], ["KW", "Kuwait", "الكويت"], ["KG", "Kyrgyzstan", "قيرغيزستان"], ["LA", "Laos", "لاوس"], ["LV", "Latvia", "لاتفيا"], ["LB", "Lebanon", "لبنان"], ["LS", "Lesotho", "ليسوتو"], ["LR", "Liberia", "ليبيريا"], ["LY", "Libya", "ليبيا"], ["LI", "Liechtenstein", "ليختنشتاين"], ["LT", "Lithuania", "ليتوانيا"], ["LU", "Luxembourg", "لوكسمبورغ"], ["MO", "Macau", "ماكاو"], ["MG", "Madagascar", "مدغشقر"], ["MW", "Malawi", "مالاوي"], ["MY", "Malaysia", "ماليزيا"], ["MV", "Maldives", "المالديف"], ["ML", "Mali", "مالي"], ["MT", "Malta", "مالطا"], ["MR", "Mauritania", "موريتانيا"], ["MU", "Mauritius", "موريشيوس"], ["MX", "Mexico", "المكسيك"], ["MD", "Moldova", "مولدوفا"], ["MC", "Monaco", "موناكو"], ["MN", "Mongolia", "منغوليا"], ["ME", "Montenegro", "الجبل الأسود"], ["MA", "Morocco", "المغرب"], ["MZ", "Mozambique", "موزمبيق"], ["MM", "Myanmar", "ميانمار"], ["NA", "Namibia", "ناميبيا"], ["NP", "Nepal", "نيبال"], ["NL", "Netherlands", "هولندا"], ["NZ", "New Zealand", "نيوزيلندا"], ["NI", "Nicaragua", "نيكاراغوا"], ["NE", "Niger", "النيجر"], ["NG", "Nigeria", "نيجيريا"], ["MK", "North Macedonia", "مقدونيا الشمالية"], ["NO", "Norway", "النرويج"], ["OM", "Oman", "عمان"], ["PK", "Pakistan", "باكستان"], ["PA", "Panama", "بنما"], ["PG", "Papua New Guinea", "بابوا غينيا الجديدة"], ["PY", "Paraguay", "باراغواي"], ["PE", "Peru", "بيرو"], ["PH", "Philippines", "الفلبين"], ["PL", "Poland", "بولندا"], ["PT", "Portugal", "البرتغال"], ["QA", "Qatar", "قطر"], ["RO", "Romania", "رومانيا"], ["RU", "Russia", "روسيا"], ["RW", "Rwanda", "رواندا"], ["SA", "Saudi Arabia", "السعودية"], ["SN", "Senegal", "السنغال"], ["RS", "Serbia", "صربيا"], ["SC", "Seychelles", "سيشل"], ["SL", "Sierra Leone", "سيراليون"], ["SG", "Singapore", "سنغافورة"], ["SK", "Slovakia", "سلوفاكيا"], ["SI", "Slovenia", "سلوفينيا"], ["SO", "Somalia", "الصومال"], ["ZA", "South Africa", "جنوب أفريقيا"], ["KR", "South Korea", "كوريا الجنوبية"], ["SS", "South Sudan", "جنوب السودان"], ["ES", "Spain", "إسبانيا"], ["LK", "Sri Lanka", "سريلانكا"], ["SD", "Sudan", "السودان"], ["SR", "Suriname", "سورينام"], ["SE", "Sweden", "السويد"], ["CH", "Switzerland", "سويسرا"], ["SY", "Syria", "سوريا"], ["TW", "Taiwan", "تايوان"], ["TJ", "Tajikistan", "طاجيكستان"], ["TZ", "Tanzania", "تنزانيا"], ["TH", "Thailand", "تايلاند"], ["TG", "Togo", "توغو"], ["TN", "Tunisia", "تونس"], ["TR", "Turkey", "تركيا"], ["TM", "Turkmenistan", "تركمانستان"], ["UG", "Uganda", "أوغندا"], ["UA", "Ukraine", "أوكرانيا"], ["AE", "United Arab Emirates", "الإمارات"], ["GB", "United Kingdom", "بريطانيا"], ["US", "United States", "أمريكا"], ["UY", "Uruguay", "أوروغواي"], ["UZ", "Uzbekistan", "أوزبكستان"], ["VU", "Vanuatu", "فانواتو"], ["VE", "Venezuela", "فنزويلا"], ["VN", "Vietnam", "فيتنام"], ["YE", "Yemen", "اليمن"], ["ZM", "Zambia", "زامبيا"], ["ZW", "Zimbabwe", "زيمبابوي"]];
+const CC = "AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW".split(" ");
+const flag = c => String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0)));
+const cn = (c, l) => { try { return new Intl.DisplayNames([l || S.lang], { type: "region" }).of(c); } catch (e) { return c; } };
 function fd(d){ try{ return D(d).toLocaleDateString(LOC[S.lang]||"en-GB",{weekday:"long",day:"numeric",month:"long"});}catch(e){return d;} }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 const t = k => (T[S.lang] && T[S.lang][k]) || T.en[k] || k;
@@ -94,6 +112,7 @@ let S = {
   evaluations: [],
   carts: [],
   cartItems: [],
+  imgUrls: {},
   authMode: "signin",
   authErr: "",
   onboardMode: "create",
@@ -298,6 +317,154 @@ function tripsBlock(category, icon, label){
       </div>`).join("")}
   </div></details>`;
 }
+
+// ---------- Warranties & Maintenance (Settings, admin only) -----------------
+function addMonths(s,n){ const d=D(s); d.setMonth(d.getMonth()+n); return iso(d); }
+function daysBetween(a,b){ return Math.round((D(b)-D(a))/86400000); }
+function statColor(n,soonAt){ return n<0 ? "var(--no)" : n<=soonAt ? "var(--wa)" : "var(--ok)"; }
+
+function warrantiesBlock(){
+  const list = S.entries.filter(e=>e.category==="warranty");
+  const rows = list.map(w => ({ w, ends: addMonths(w.entry_date, w.recur_months||12), n: daysBetween(TD, addMonths(w.entry_date, w.recur_months||12)) }))
+    .sort((a,b)=>a.n-b.n);
+  const expired = rows.filter(x=>x.n<0).length;
+  const soon = rows.filter(x=>x.n>=0 && x.n<=60).length;
+  const worth = list.reduce((s,w)=>s+(Number(w.cost)||0),0);
+  return `<details class="acc"><summary>${icn("shield",20)}<span>${esc(t("war"))}</span></summary><div>
+    <div class="sg" style="margin-bottom:10px">
+      <span class="tag">${esc(t("active"))}: ${rows.length-expired}</span>
+      <span class="tag">${esc(t("soon"))} (60): ${soon}</span>
+      <span class="tag">${esc(t("expired"))}: ${expired}</span>
+      ${worth?`<span class="tag">${esc(t("worth"))}: ${worth}</span>`:""}
+    </div>
+    <button class="p" onclick="openWarrantyModal()">${icn("plus",16)} ${esc(t("w_add"))}</button>
+    ${rows.length ? rows.map(x => `
+      <div class="row">
+        <span style="display:flex;gap:8px;align-items:center">
+          ${S.imgUrls[x.w.id] ? `<img src="${esc(S.imgUrls[x.w.id])}" style="width:40px;height:40px;object-fit:cover;border-radius:6px">` : ""}
+          <span><b>${esc(x.w.title)}</b><div class="mu">${esc(t("ends"))} ${x.ends} · <b style="color:${statColor(x.n,60)}">${x.n<0?esc(t("expired")):x.n+" "+esc(t("days"))}</b></div></span>
+        </span>
+        <button onclick="deleteEntry('${x.w.id}')">${icn("trash",16)}</button>
+      </div>`).join("") : `<p class="mu">${esc(t("none2"))}</p>`}
+  </div></details>`;
+}
+function maintenanceBlock(){
+  const list = S.entries.filter(e=>e.category==="maintenance");
+  const nextDue = m => m.maint_due || addMonths(m.entry_date||TD, m.recur_months||0);
+  const rows = list.map(m => ({ m, due: nextDue(m), n: daysBetween(TD, nextDue(m)) })).sort((a,b)=>a.n-b.n);
+  const overdue = rows.filter(x=>x.n<0).length;
+  const soon = rows.filter(x=>x.n>=0 && x.n<=30).length;
+  const yr = TD.slice(0,4);
+  const costThisYear = list.reduce((s,m)=>s+(m.maint_history||[]).filter(h=>h.d.startsWith(yr)).reduce((q,h)=>q+(Number(h.cost)||0),0),0);
+  const catIcon = { car:"car", home:"bulb", ac:"snow", other:"wrench" };
+  return `<details class="acc"><summary>${icn("wrench",20)}<span>${esc(t("mnt"))}</span></summary><div>
+    <div class="sg" style="margin-bottom:10px">
+      <span class="tag">${esc(t("mnt"))}: ${rows.length}</span>
+      <span class="tag">${esc(t("overdue"))}: ${overdue}</span>
+      <span class="tag">${esc(t("soon"))} (30): ${soon}</span>
+      <span class="tag">${esc(t("thisyear"))}: ${costThisYear}</span>
+    </div>
+    <button class="p" onclick="openMaintModal()">${icn("plus",16)} ${esc(t("m_add"))}</button>
+    ${rows.length ? rows.map(x => `
+      <div class="row">
+        <span>${icn(catIcon[x.m.maint_cat]||"wrench",16)} <b>${esc(x.m.title)}</b>
+          <div class="mu">${x.m.entry_date?esc(t("last"))+" "+x.m.entry_date+" · ":""}${esc(t("next"))} ${x.due} · <b style="color:${statColor(x.n,30)}">${x.n<0?esc(t("overdue")):x.n+" "+esc(t("days"))}</b></div>
+        </span>
+        <span class="sg">
+          <button onclick="markMaintDone('${x.m.id}')">${icn("check",16)} ${esc(t("mdone"))}</button>
+          <button onclick="deleteEntry('${x.m.id}')">${icn("trash",16)}</button>
+        </span>
+      </div>`).join("") : `<p class="mu">${esc(t("none2"))}</p>`}
+  </div></details>`;
+}
+function openWarrantyModal(){ S.modal = "warranty"; render(); }
+function openMaintModal(){ S.modal = "maint"; render(); }
+function renderWarrantyModal(){
+  const el = document.createElement("div");
+  el.className = "modal";
+  el.innerHTML = `<div>
+    <h3>${esc(t("w_add"))} <button style="margin-inline-start:auto" onclick="S.modal=null;render()">${icn("x",16)}</button></h3>
+    <form id="wform">
+      <label>${esc(t("item"))}</label><input name="name" required>
+      <label>${esc(t("pdate"))}</label><input name="date" type="date" value="${TD}" required>
+      <label>${esc(t("dur"))}</label><input name="dur" type="number" value="12">
+      <label>${esc(t("rem"))}</label><input name="remd" type="number" value="30">
+      <label>${esc(t("price"))}</label><input name="price" type="number" step="0.01">
+      <label>${esc(t("wimg"))}</label><input name="img" type="file" accept="image/*">
+      <button class="p" type="submit" style="width:100%;margin-top:14px">${esc(t("save"))}</button>
+    </form>
+  </div>`;
+  document.body.appendChild(el);
+  el.querySelector("#wform").onsubmit = onWarrantySubmit;
+  el.onclick = (e)=>{ if (e.target===el){ S.modal=null; render(); } };
+}
+async function onWarrantySubmit(e){
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const { data: row, error } = await sb.from("entries").insert({
+    family_id: S.activeFamilyId, kind: "event", category: "warranty",
+    title: f.get("name"), entry_date: f.get("date"),
+    recur_months: parseInt(f.get("dur"),10)||12, remind_days: parseInt(f.get("remd"),10)||30,
+    cost: f.get("price") ? parseFloat(f.get("price")) : null,
+    is_private: !isAdmin(), created_by: S.session.user.id
+  }).select().single();
+  if (error){ alert(error.message); return; }
+  const file = e.target.img.files[0];
+  if (file){
+    const path = S.activeFamilyId + "/" + row.id + "-" + file.name;
+    const { error: upErr } = await sb.storage.from("attachments").upload(path, file);
+    if (!upErr) await sb.from("entries").update({ image_path: path }).eq("id", row.id);
+  }
+  S.modal = null;
+  await loadFamilyData();
+  render();
+}
+function renderMaintModal(){
+  const el = document.createElement("div");
+  el.className = "modal";
+  el.innerHTML = `<div>
+    <h3>${esc(t("m_add"))} <button style="margin-inline-start:auto" onclick="S.modal=null;render()">${icn("x",16)}</button></h3>
+    <form id="mform">
+      <label>${esc(t("item"))}</label><input name="name" required>
+      <label>${esc(t("cat"))}</label>
+      <select name="cat"><option value="car">${esc(t("c_car"))}</option><option value="home">${esc(t("c_home"))}</option><option value="ac">${esc(t("c_ac"))}</option><option value="other">${esc(t("c_other"))}</option></select>
+      <label>${esc(t("due"))}</label><input name="due" type="date" value="${TD}">
+      <label>${esc(t("every"))}</label><input name="every" type="number">
+      <label>${esc(t("rem"))}</label><input name="remd" type="number" value="7">
+      <button class="p" type="submit" style="width:100%;margin-top:14px">${esc(t("save"))}</button>
+    </form>
+  </div>`;
+  document.body.appendChild(el);
+  el.querySelector("#mform").onsubmit = onMaintSubmit;
+  el.onclick = (e)=>{ if (e.target===el){ S.modal=null; render(); } };
+}
+async function onMaintSubmit(e){
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const { error } = await sb.from("entries").insert({
+    family_id: S.activeFamilyId, kind: "event", category: "maintenance",
+    title: f.get("name"), maint_cat: f.get("cat"), maint_due: f.get("due")||null,
+    recur_months: f.get("every") ? parseInt(f.get("every"),10) : null,
+    remind_days: parseInt(f.get("remd"),10)||7, entry_date: f.get("due") || TD,
+    is_private: !isAdmin(), created_by: S.session.user.id
+  });
+  if (error){ alert(error.message); return; }
+  S.modal = null;
+  await loadFamilyData();
+  render();
+}
+async function markMaintDone(id){
+  const m = S.entries.find(e=>e.id===id);
+  if (!m) return;
+  const cost = parseFloat(prompt(t("cost")) || "0") || 0;
+  const history = [...(m.maint_history||[]), { d: TD, cost }];
+  const patch = { maint_history: history, entry_date: TD };
+  if (m.recur_months) patch.maint_due = addMonths(TD, m.recur_months);
+  await sb.from("entries").update(patch).eq("id", id);
+  await loadFamilyData();
+  render();
+}
+
 function shiftMonth(n){
   const [y,m] = S.cur.split("-").map(Number);
   const d = new Date(y, m-1+n, 1);
@@ -474,6 +641,7 @@ function viewSettings(){
   const mm = myMembership();
   return `
   ${travelSection()}
+  ${isAdmin() ? warrantiesBlock() + maintenanceBlock() : ""}
   <div class="card">
     <h3>${esc(mm.display_name)} <span class="tag">${esc(t("roles")[mm.role]||mm.role)}</span></h3>
     ${S.memberships.length>1 ? `<label>${esc(t("switchfam"))}</label>
@@ -519,6 +687,8 @@ async function switchFamily(familyId){
 function openAddModal(){ S.modal = "add"; render(); }
 function renderModal(){
   if (S.modal === "newcart") return renderNewCartModal();
+  if (S.modal === "warranty") return renderWarrantyModal();
+  if (S.modal === "maint") return renderMaintModal();
   if (S.modal !== "add") return;
   const mm = myMembership();
   const el = document.createElement("div");
@@ -533,11 +703,14 @@ function renderModal(){
       </select>
       <div id="titlewrap"><label>${esc(t("title"))}</label><input name="title" required></div>
       <div id="tripfields" style="display:none">
-        <label>${esc(t("countries"))}</label>
-        <select name="countries" multiple size="6">
-          ${[...COUNTRIES].sort((a,b)=>(S.lang==="ar"?a[2]:a[1]).localeCompare(S.lang==="ar"?b[2]:b[1]))
-            .map(c=>`<option value="${c[0]}">${esc(S.lang==="ar"?c[2]:c[1])}</option>`).join("")}
-        </select>
+        <label>${esc(t("countries"))} <span id="cc">0</span></label>
+        <input placeholder="${esc(t("search"))}" oninput="fcountry(this.value)">
+        <div style="max-height:200px;overflow:auto;border:1px solid var(--bd);border-radius:8px;margin-top:4px">
+          ${[...CC].map(c=>({c,n:cn(c)})).sort((a,b)=>a.n.localeCompare(b.n,S.lang))
+            .map(r=>`<label class="cr" data-s="${esc((cn(r.c,'ar')+' '+cn(r.c,'en')).toLowerCase())}" style="display:flex;gap:8px;align-items:center;padding:4px 8px;margin:0;color:var(--tx);font-size:14px">
+              <input type="checkbox" class="f_c" value="${r.c}" style="width:auto" onchange="ccount()"><span>${flag(r.c)}</span>${esc(r.n)}
+            </label>`).join("")}
+        </div>
       </div>
       <div id="localfields" style="display:none">
         <label>${esc(t("ltype"))}</label>
@@ -561,6 +734,8 @@ function renderModal(){
   el.querySelector("#addform").onsubmit = onAddSubmit;
   el.onclick = (e)=>{ if (e.target===el){ S.modal=null; render(); } };
 }
+function fcountry(v){ v=v.toLowerCase(); document.querySelectorAll(".cr").forEach(e=>e.style.display=e.dataset.s.includes(v)?"flex":"none"); }
+function ccount(){ const el=document.getElementById("cc"); if(el) el.textContent=document.querySelectorAll(".f_c:checked").length; }
 function onAddCategoryChange(cat){
   const isTrip = cat==="trip", isLocal = cat==="local_trip";
   document.getElementById("titlewrap").style.display = (isTrip||isLocal) ? "none" : "";
@@ -582,8 +757,8 @@ async function onAddSubmit(e){
     entry_date: f.get("date"), is_private: isPrivate, assigned_to: assigned, created_by: S.session.user.id
   };
   if (cat === "trip"){
-    const codes = f.getAll("countries");
-    const names = codes.map(code => { const c = COUNTRIES.find(x=>x[0]===code); return c ? (S.lang==="ar"?c[2]:c[1]) : code; });
+    const codes = Array.from(e.target.querySelectorAll(".f_c:checked")).map(x=>x.value);
+    const names = codes.map(code => flag(code) + " " + cn(code));
     row.title = t("trip") + (names.length ? " — " + names.join("، ") : "");
     row.countries = codes;
     row.end_date = f.get("enddate") || f.get("date");
@@ -655,6 +830,11 @@ async function loadFamilyData(){
   if (isAdmin()){
     const { data: evals } = await sb.from("evaluations").select("*").eq("family_id", S.activeFamilyId);
     S.evaluations = evals || [];
+  }
+  const withImg = S.entries.filter(e=>e.category==="warranty" && e.image_path && !S.imgUrls[e.id]);
+  for (const e of withImg){
+    const { data } = await sb.storage.from("attachments").createSignedUrl(e.image_path, 3600);
+    if (data) { S.imgUrls[e.id] = data.signedUrl; }
   }
 }
 
