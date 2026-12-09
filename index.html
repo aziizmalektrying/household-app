@@ -16,6 +16,18 @@
 :root{--bg:#f4f4f1;--card:#fff;--tx:#141a19;--mu:#5c6765;--pr:#0b6158;--prt:#fff;--bd:#e2e3df;--ok:#1c7a3e;--wa:#a85b06;--no:#b42318;--ev:#2457c5;--nt:#8f5f00;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1312;--card:#161b1a;--tx:#e8edeb;--mu:#95a19e;--pr:#4fc2b2;--prt:#052420;--bd:#27302e;--ok:#4cc472;--wa:#e7a23e;--no:#f2685c;--ev:#79a3ff;--nt:#e0b443;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f1312;--card:#161b1a;--tx:#e8edeb;--mu:#95a19e;--pr:#4fc2b2;--prt:#052420;--bd:#27302e;--ok:#4cc472;--wa:#e7a23e;--no:#f2685c;--ev:#79a3ff;--nt:#e0b443;color-scheme:dark}
+:root[data-color="blue"][data-theme="light"]{--bg:hsl(215 60% 95%);--card:hsl(215 40% 99%);--pr:hsl(215 70% 36%);--prt:#fff;--bd:hsl(215 35% 85%);--tx:hsl(215 30% 14%);--mu:hsl(215 12% 38%)}
+:root[data-color="blue"][data-theme="dark"]{--bg:hsl(215 40% 9%);--card:hsl(215 32% 14%);--pr:hsl(215 80% 66%);--prt:hsl(215 50% 10%);--bd:hsl(215 25% 24%);--tx:hsl(215 15% 93%);--mu:hsl(215 10% 66%)}
+:root[data-color="green"][data-theme="light"]{--bg:hsl(150 55% 95%);--card:hsl(150 40% 99%);--pr:hsl(150 55% 36%);--prt:#fff;--bd:hsl(150 35% 85%);--tx:hsl(150 30% 14%);--mu:hsl(150 12% 38%)}
+:root[data-color="green"][data-theme="dark"]{--bg:hsl(150 40% 9%);--card:hsl(150 32% 14%);--pr:hsl(150 65% 66%);--prt:hsl(150 50% 10%);--bd:hsl(150 25% 24%);--tx:hsl(150 15% 93%);--mu:hsl(150 10% 66%)}
+:root[data-color="purple"][data-theme="light"]{--bg:hsl(265 55% 95%);--card:hsl(265 40% 99%);--pr:hsl(265 55% 36%);--prt:#fff;--bd:hsl(265 35% 85%);--tx:hsl(265 30% 14%);--mu:hsl(265 12% 38%)}
+:root[data-color="purple"][data-theme="dark"]{--bg:hsl(265 40% 9%);--card:hsl(265 32% 14%);--pr:hsl(265 65% 66%);--prt:hsl(265 50% 10%);--bd:hsl(265 25% 24%);--tx:hsl(265 15% 93%);--mu:hsl(265 10% 66%)}
+:root[data-color="rose"][data-theme="light"]{--bg:hsl(340 60% 95%);--card:hsl(340 40% 99%);--pr:hsl(340 65% 36%);--prt:#fff;--bd:hsl(340 35% 85%);--tx:hsl(340 30% 14%);--mu:hsl(340 12% 38%)}
+:root[data-color="rose"][data-theme="dark"]{--bg:hsl(340 40% 9%);--card:hsl(340 32% 14%);--pr:hsl(340 75% 66%);--prt:hsl(340 50% 10%);--bd:hsl(340 25% 24%);--tx:hsl(340 15% 93%);--mu:hsl(340 10% 66%)}
+:root[data-color="orange"][data-theme="light"]{--bg:hsl(25 60% 95%);--card:hsl(25 40% 99%);--pr:hsl(25 85% 36%);--prt:#fff;--bd:hsl(25 35% 85%);--tx:hsl(25 30% 14%);--mu:hsl(25 12% 38%)}
+:root[data-color="orange"][data-theme="dark"]{--bg:hsl(25 40% 9%);--card:hsl(25 32% 14%);--pr:hsl(25 85% 66%);--prt:hsl(25 50% 10%);--bd:hsl(25 25% 24%);--tx:hsl(25 15% 93%);--mu:hsl(25 10% 66%)}
+:root[data-color="gray"][data-theme="light"]{--bg:hsl(215 12% 95%);--card:hsl(215 12% 99%);--pr:hsl(215 12% 36%);--prt:#fff;--bd:hsl(215 12% 85%);--tx:hsl(215 30% 14%);--mu:hsl(215 12% 38%)}
+:root[data-color="gray"][data-theme="dark"]{--bg:hsl(215 12% 9%);--card:hsl(215 12% 14%);--pr:hsl(215 22% 66%);--prt:hsl(215 50% 10%);--bd:hsl(215 12% 24%);--tx:hsl(215 15% 93%);--mu:hsl(215 10% 66%)}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--tx);font:15px/1.5 "IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased;overflow-x:clip}
 header{display:flex;gap:8px;align-items:center;padding:10px max(16px,env(safe-area-inset-left,0px));background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5;flex-wrap:wrap}
@@ -81,6 +93,14 @@ input[type=checkbox]{width:18px!important;height:18px;accent-color:var(--pr);pad
 .acc>summary::after{content:"";margin-inline-start:auto;width:7px;height:7px;border:solid var(--mu);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
 .acc[open]>summary::after{transform:rotate(-135deg)}
 .acc>div{padding:0 16px 16px}
+.kid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.kc{background:var(--card);border:3px solid var(--bd);border-radius:20px;text-align:center;padding:14px;cursor:pointer}
+.kc.dn{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.kc .ic{font-size:64px;line-height:1.1}
+.kc img{width:100%;max-height:120px;object-fit:contain;border-radius:12px}
+.kc .ck{font-size:36px}
+.ks{color:var(--bd)}.ks.on{color:#e9a400}.ks.on svg{fill:currentColor}
+.dotr{position:absolute;top:6px;inset-inline-end:calc(50% - 22px);width:10px;height:10px;border-radius:50%;background:#dc2626;border:2px solid var(--card)}
 </style>
 </head>
 <body>
