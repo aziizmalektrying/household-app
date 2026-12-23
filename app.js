@@ -993,17 +993,17 @@ function viewSettings(){
         <option value="assistant">${esc(t("roles")["assistant"])}</option>
         <option value="asst_manager">${esc(t("roles")["asst_manager"])}</option>
       </select>
-      <button class="p" style="margin-top:8px" onclick="genInvite(document.getElementById('inviterole').value)">${icn("key",16)} ${esc(t("invitegen"))}</button>
+      <button class="p" style="margin-top:8px" onclick="genInvite(document.getElementById('inviterole').value,'invcode')">${icn("key",16)} ${esc(t("invitegen"))}</button>
       <p class="mu">${esc(t("invitenote"))}</p>
       <div id="invcode"></div>
     </div>`;
   }
   return h;
 }
-async function genInvite(role){
+async function genInvite(role, targetId){
   const { data, error } = await sb.rpc("create_invite", { p_family_id: S.activeFamilyId, p_role: role||"member" });
   if (error){ alert(error.message); return; }
-  document.getElementById("invcode").innerHTML = `<p class="card" style="font-size:22px;letter-spacing:3px;text-align:center">${esc(data)}</p>`;
+  document.getElementById(targetId || "invcode").innerHTML = `<p class="card" style="font-size:22px;letter-spacing:3px;text-align:center">${esc(data)}</p>`;
 }
 
 // ---------- Simplified mode --------------------------------------------------
@@ -1166,8 +1166,8 @@ function wallsBody(){
     `<div class="card" style="padding:8px 0">
       <h3>${esc(t("w_new"))}</h3>
       <p class="mu">${esc(t("invitenote"))}</p>
-      <button class="p" onclick="genInvite('wall')">${icn("plus",16)} ${esc(t("w_new"))}</button>
-      <div id="invcode"></div>
+      <button class="p" onclick="genInvite('wall','wallinvcode')">${icn("plus",16)} ${esc(t("w_new"))}</button>
+      <div id="wallinvcode"></div>
     </div>`;
 }
 async function setWallTab(memberId, k, on){
